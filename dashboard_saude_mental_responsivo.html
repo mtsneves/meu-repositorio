@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Saúde Mental</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      margin: 15px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.2);
+      width: 95%;
+      max-width: 500px;
+    }
+    h2 { color: #2c3e50; text-align: center; }
+    .humor-btns {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .humor-btns button {
+      font-size: 20px;
+      margin: 8px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform .2s;
+      flex: 1 1 100px;
+    }
+    .humor-btns button:hover { transform: scale(1.05); }
+    .feliz { background: #2ecc71; color: #fff; }
+    .neutro { background: #f1c40f; }
+    .triste { background: #e74c3c; color: #fff; }
+    canvas {
+      margin-top: 20px;
+      max-width: 100%;
+    }
+    #historico {
+      margin-top: 20px;
+      font-size: 14px;
+      max-height: 150px;
+      overflow-y: auto;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌿 Dashboard de Saúde Mental</h1>
+  </header>
+
+  <div class="container">
+    <h2>Como você está se sentindo hoje?</h2>
+    <div class="humor-btns">
+      <button class="feliz" onclick="registrarHumor('Feliz')">😃 Feliz</button>
+      <button class="neutro" onclick="registrarHumor('Neutro')">😐 Neutro</button>
+      <button class="triste" onclick="registrarHumor('Triste')">😞 Triste</button>
+    </div>
+
+    <canvas id="grafico"></canvas>
+
+    <div id="historico">
+      <h3>Histórico</h3>
+      <ul id="lista"></ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let dados = { Feliz: 0, Neutro: 0, Triste: 0 };
+    let lista = document.getElementById("lista");
+
+    const ctx = document.getElementById("grafico").getContext("2d");
+    const grafico = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Feliz', 'Neutro', 'Triste'],
+        datasets: [{
+          data: [0, 0, 0],
+          backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c']
+        }]
+      }
+    });
+
+    function registrarHumor(humor) {
+      dados[humor]++;
+      grafico.data.datasets[0].data = [dados.Feliz, dados.Neutro, dados.Triste];
+      grafico.update();
+
+      let li = document.createElement("li");
+      let data = new Date().toLocaleString();
+      li.textContent = `${data}: ${humor}`;
+      lista.prepend(li);
+    }
+  </script>
+</body>
+</html>
